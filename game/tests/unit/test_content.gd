@@ -50,6 +50,22 @@ func test_v2_character_attribute_and_action_contract() -> void:
 			assert_true(value >= 0 and value <= 3, "%s %s is a valid starting value" % [id, attribute])
 
 
+func test_decorator_reports_unplaced_entries() -> void:
+	var level := LevelDefinition.new({
+		"id": "level_decorator_test",
+		"status": "published",
+		"map": {"width": 120, "height": 120},
+		"spawn_points": [{"x": 60, "y": 60}],
+	})
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 1
+	var result := LevelDecorator._free_position(level, rng, [Vector2.ZERO], 500.0)
+	assert_eq(result, Vector2.INF, "placement returns INF when no candidate fits")
+	var warning := LevelDecorator._placement_warning(level.id, "res://assets/sprites/decor/rock.png", 2, 5)
+	assert_true(warning.contains("2/5"), "warning reports placed/requested counts")
+	assert_true(warning.contains(level.id), "warning reports level id")
+
+
 func test_duplicate_ids_are_reported() -> void:
 	var repository := DefinitionRepository.new("items", func(d: Dictionary) -> ContentDefinition: return ItemDefinition.new(d))
 	var errors := repository.load_entries([{"id": "item_a"}, {"id": "item_a"}])

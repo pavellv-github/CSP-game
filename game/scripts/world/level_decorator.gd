@@ -10,6 +10,7 @@ const LAYER_GROUND := "ground"
 const LAYER_OBJECT := "object"
 const SPAWN_CLEAR_RADIUS := 70.0
 const BORDER := 12.0
+const MAX_PLACEMENT_ATTEMPTS := 12
 
 
 static func decorate(level: LevelDefinition, ground_layer: Node2D, object_layer: Node2D) -> int:
@@ -24,9 +25,12 @@ static func decorate(level: LevelDefinition, ground_layer: Node2D, object_layer:
 		var texture: Texture2D = load(path)
 		var is_object := str(entry.get("layer", LAYER_OBJECT)) == LAYER_OBJECT
 		var spacing := float(entry.get("min_spacing", 18.0 if is_object else 0.0))
-		for _i in int(entry.get("count", 0)):
+		var requested := maxi(0, int(entry.get("count", 0)))
+		var placed_for_entry := 0
+		for _i in requested:
 			var position := _free_position(level, rng, placed, spacing)
 			if position == Vector2.INF:
+				push_warning(_placement_warning(level.id, path, placed_for_entry, requested))
 				break
 			var sprite := Sprite2D.new()
 			sprite.texture = texture
@@ -41,12 +45,18 @@ static func decorate(level: LevelDefinition, ground_layer: Node2D, object_layer:
 			else:
 				ground_layer.add_child(sprite)
 			total += 1
+			placed_for_entry += 1
 	return total
+
+
+static func _placement_warning(level_id: String, path: String, placed: int, requested: int) -> String:
+	return "[LevelDecorator] %s: placed %d/%d decor '%s' after %d attempts per item" % [
+		level_id, placed, requested, path, MAX_PLACEMENT_ATTEMPTS]
 
 
 static func _free_position(level: LevelDefinition, rng: RandomNumberGenerator, placed: Array[Vector2], spacing: float) -> Vector2:
 	var spawn := level.player_spawn()
-	for _attempt in 12:
+	for _attempt in MAX_PLACEMENT_ATTEMPTS:
 		var candidate := Vector2(rng.randf_range(BORDER, level.map_size.x - BORDER), rng.randf_range(BORDER, level.map_size.y - BORDER)).floor()
 		if candidate.distance_to(spawn) < SPAWN_CLEAR_RADIUS:
 			continue
