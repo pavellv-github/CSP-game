@@ -31,6 +31,16 @@
 			"collision_radius": 6,
 			"attack_arc_degrees": 120,
 			"skills": ["skill_heavy_strike"],
+			"target_class": "paladin",
+			"attributes": { "endurance": 3, "intelligence": 1, "wisdom": 2, "strength": 3, "agility": 1, "speed_attribute": 1 },
+			"primary_attributes": ["endurance", "strength"],
+			"secondary_attribute": "wisdom",
+			"action_kit": [
+				{ "slot": "light", "id": "action_paladin_sword_strike", "damage_type": "physical", "shape": "arc" },
+				{ "slot": "heavy", "id": "action_paladin_light_strike", "damage_type": "light", "shape": "arc", "knockback_m": 3 },
+				{ "slot": "shield", "id": "action_paladin_guard", "effect": "directional_block" },
+				{ "slot": "feint", "id": "action_paladin_light_wave", "radius_m": 5, "knockback_m": 5, "status": "stun", "duration_s": 3 }
+			],
 			"unlock_condition": { "type": "default" }
 		},
 		{
@@ -63,6 +73,16 @@
 			"collision_radius": 6,
 			"attack_arc_degrees": 120,
 			"skills": ["skill_meteor"],
+			"target_class": "mage",
+			"attributes": { "endurance": 1, "intelligence": 3, "wisdom": 3, "strength": 1, "agility": 2, "speed_attribute": 1 },
+			"primary_attributes": ["intelligence", "wisdom"],
+			"secondary_attribute": "agility",
+			"action_kit": [
+				{ "slot": "light", "id": "action_mage_fireball", "damage_type": "fire", "range_m": 10, "aoe_radius_m": 1, "status": "burn", "duration_s": 2 },
+				{ "slot": "heavy", "id": "action_mage_ice_circle", "damage_type": "ice", "radius_m": 7, "status": "freeze", "duration_s": 2 },
+				{ "slot": "shield", "id": "action_mage_magic_sphere", "effect": "shield" },
+				{ "slot": "feint", "id": "action_mage_teleport", "distance_m": 10, "target": "direction" }
+			],
 			"unlock_condition": { "type": "default" }
 		},
 		{
@@ -95,6 +115,16 @@
 			"collision_radius": 6,
 			"attack_arc_degrees": 120,
 			"skills": ["skill_heal_wave"],
+			"target_class": "priest",
+			"attributes": { "endurance": 1, "intelligence": 3, "wisdom": 3, "strength": 1, "agility": 1, "speed_attribute": 2 },
+			"primary_attributes": ["intelligence", "wisdom"],
+			"secondary_attribute": "speed_attribute",
+			"action_kit": [
+				{ "slot": "light", "id": "action_priest_light_beam", "damage_type": "light", "effect": "heal_allies_damage_enemies" },
+				{ "slot": "heavy", "id": "action_priest_divine_burst", "damage_type": "light", "radius_m": 7, "effect": "heal_allies_damage_enemies", "knockback": true },
+				{ "slot": "shield", "id": "action_priest_light_shield", "effect": "shield" },
+				{ "slot": "feint", "id": "action_priest_healing_wave", "radius_m": 15, "effect": "heal_allies_damage_enemies" }
+			],
 			"unlock_condition": { "type": "default" }
 		},
 		{
@@ -127,6 +157,16 @@
 			"collision_radius": 6,
 			"attack_arc_degrees": 120,
 			"skills": ["skill_volley"],
+			"target_class": "rogue",
+			"attributes": { "endurance": 1, "intelligence": 1, "wisdom": 1, "strength": 2, "agility": 3, "speed_attribute": 3 },
+			"primary_attributes": ["agility", "speed_attribute"],
+			"secondary_attribute": "strength",
+			"action_kit": [
+				{ "slot": "light", "id": "action_rogue_double_dagger", "damage_type": "physical", "hits": 2, "target": "single" },
+				{ "slot": "heavy", "id": "action_rogue_jump_kick", "damage_type": "physical", "status": "stun", "duration_s": 2, "target": "single" },
+				{ "slot": "shield", "id": "action_rogue_evasion", "effect": "next_attack_misses" },
+				{ "slot": "feint", "id": "action_rogue_shadowstep", "distance_m": 10, "target": "enemy_back" }
+			],
 			"unlock_condition": { "type": "default" }
 		},
 		{
@@ -159,6 +199,16 @@
 			"collision_radius": 6,
 			"attack_arc_degrees": 120,
 			"skills": ["skill_call_wolf"],
+			"target_class": "hunter",
+			"attributes": { "endurance": 1, "intelligence": 1, "wisdom": 1, "strength": 3, "agility": 3, "speed_attribute": 2 },
+			"primary_attributes": ["strength", "agility"],
+			"secondary_attribute": "speed_attribute",
+			"action_kit": [
+				{ "slot": "light", "id": "action_hunter_bow_shot", "damage_type": "physical", "target": "single" },
+				{ "slot": "heavy", "id": "action_hunter_arrow_rain", "damage_type": "physical", "radius_m": 7, "target": "point" },
+				{ "slot": "shield", "id": "action_hunter_roll", "effect": "dodge_roll" },
+				{ "slot": "feint", "id": "action_hunter_pet_attack", "effect": "summon_pet_multi_attack", "status": "stun", "duration_s": 2 }
+			],
 			"unlock_condition": { "type": "default" }
 		}
 	]
