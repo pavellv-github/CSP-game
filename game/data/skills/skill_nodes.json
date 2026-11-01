@@ -1,6 +1,18 @@
 {
 	"content_version": 1,
 	"items": [
+		{ "id": "node_hero_path", "status": "draft", "branch": "root", "upgrade_id": "upgrade_attribute_root", "prerequisites": [] },
+		{ "id": "node_endurance", "status": "draft", "branch": "endurance", "upgrade_id": "upgrade_attribute_endurance", "prerequisites": ["node_hero_path"] },
+		{ "id": "node_intelligence", "status": "draft", "branch": "intelligence", "upgrade_id": "upgrade_attribute_intelligence", "prerequisites": ["node_hero_path"] },
+		{ "id": "node_wisdom", "status": "draft", "branch": "wisdom", "upgrade_id": "upgrade_attribute_wisdom", "prerequisites": ["node_hero_path"] },
+		{ "id": "node_strength", "status": "draft", "branch": "strength", "upgrade_id": "upgrade_attribute_strength", "prerequisites": ["node_hero_path"] },
+		{ "id": "node_agility", "status": "draft", "branch": "agility", "upgrade_id": "upgrade_attribute_agility", "prerequisites": ["node_hero_path"] },
+		{ "id": "node_speed", "status": "draft", "branch": "speed", "upgrade_id": "upgrade_attribute_speed", "prerequisites": ["node_hero_path"] },
+		{ "id": "node_mage_actions", "status": "draft", "branch": "mage", "upgrade_id": "upgrade_mage_action_modifiers", "prerequisites": ["node_intelligence", "node_wisdom"] },
+		{ "id": "node_paladin_actions", "status": "draft", "branch": "paladin", "upgrade_id": "upgrade_paladin_action_modifiers", "prerequisites": ["node_endurance", "node_strength"] },
+		{ "id": "node_hunter_actions", "status": "draft", "branch": "hunter", "upgrade_id": "upgrade_hunter_action_modifiers", "prerequisites": ["node_strength", "node_agility"] },
+		{ "id": "node_priest_actions", "status": "draft", "branch": "priest", "upgrade_id": "upgrade_priest_action_modifiers", "prerequisites": ["node_intelligence", "node_wisdom"] },
+		{ "id": "node_rogue_actions", "status": "draft", "branch": "rogue", "upgrade_id": "upgrade_rogue_action_modifiers", "prerequisites": ["node_agility", "node_speed"] },
 		{ "id": "node_power", "status": "draft", "branch": "power", "upgrade_id": "upgrade_meta_damage", "prerequisites": [] },
 		{ "id": "node_heavy_strike", "status": "draft", "branch": "power", "upgrade_id": "upgrade_heavy_strike_power", "prerequisites": ["node_power"] },
 		{ "id": "node_berserker", "status": "draft", "branch": "power", "upgrade_id": "upgrade_attack_speed", "prerequisites": ["node_heavy_strike"] },

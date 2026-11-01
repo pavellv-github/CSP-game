@@ -7,7 +7,22 @@
 		"crash_reporting_enabled": true,
 		"buildings_enabled": false,
 		"skill_tree_enabled": false,
+		"attribute_system_enabled": false,
+		"four_action_kit_enabled": false,
 		"cloud_save_enabled": false
+	},
+	"attributes": {
+		"max_value": 10,
+		"max_start_value": 3,
+		"world_units_per_meter": 16,
+		"names": {
+			"endurance": "Выносливость",
+			"intelligence": "Интеллект",
+			"wisdom": "Мудрость",
+			"strength": "Сила",
+			"agility": "Ловкость",
+			"speed_attribute": "Скорость"
+		}
 	},
 	"balance": {
 		"enemy_hp_multiplier": 1.0,

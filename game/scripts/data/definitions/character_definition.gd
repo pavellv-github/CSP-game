@@ -25,6 +25,12 @@ var crit_multiplier: float = 1.5
 var pickup_radius: float = 40.0
 var collision_radius: float = 5.0
 var skills: Array[String] = []
+## v0.2 migration contract. These fields are data-only until the feature flag is enabled.
+var target_class: String = ""
+var attributes: Dictionary = {}
+var primary_attributes: Array[String] = []
+var secondary_attribute: String = ""
+var action_kit: Array[Dictionary] = []
 var unlock_condition: Dictionary = {}
 
 
@@ -51,12 +57,17 @@ func _parse(d: Dictionary) -> void:
 	pickup_radius = float(d.get("pickup_radius", pickup_radius))
 	collision_radius = float(d.get("collision_radius", collision_radius))
 	skills = to_string_array(d.get("skills", []))
+	target_class = str(d.get("target_class", ""))
+	attributes = d.get("attributes", {})
+	primary_attributes = to_string_array(d.get("primary_attributes", []))
+	secondary_attribute = str(d.get("secondary_attribute", ""))
+	action_kit = to_dict_array(d.get("action_kit", []))
 	unlock_condition = d.get("unlock_condition", {})
 
 
 ## Stats in the format consumed by StatsComponent.
 func base_stats() -> Dictionary:
-	return {
+	var result := {
 		Stats.MAX_HEALTH: float(base_health),
 		Stats.DAMAGE: float(base_damage),
 		Stats.SPEED: base_speed,
@@ -67,6 +78,9 @@ func base_stats() -> Dictionary:
 		Stats.CRIT_MULTIPLIER: crit_multiplier,
 		Stats.PICKUP_RADIUS: pickup_radius,
 	}
+	for attribute: String in Stats.ATTRIBUTES:
+		result[attribute] = float(attributes.get(attribute, 0))
+	return result
 
 
 func validate() -> Array[String]:
@@ -80,6 +94,34 @@ func validate() -> Array[String]:
 		errors.append("%s: unknown attack type '%s'" % [id, attack_type])
 	if attack_type == "projectile" and not ResourceLoader.exists(str(attack_projectile.get("sprite", ""))):
 		errors.append("%s: missing projectile sprite '%s'" % [id, attack_projectile.get("sprite", "")])
+	if not attributes.is_empty():
+		for attribute: String in Stats.ATTRIBUTES:
+			if not attributes.has(attribute):
+				errors.append("%s: missing attribute '%s'" % [id, attribute])
+				continue
+			var value := int(attributes[attribute])
+			if value < 0 or value > 10:
+				errors.append("%s: attribute '%s' must be 0..10" % [id, attribute])
+			if value > 3:
+				errors.append("%s: starting attribute '%s' must be <= 3" % [id, attribute])
+		if primary_attributes.size() != 2:
+			errors.append("%s: expected exactly two primary attributes" % id)
+		for attribute: String in primary_attributes:
+			if attribute not in Stats.ATTRIBUTES:
+				errors.append("%s: unknown primary attribute '%s'" % [id, attribute])
+		if secondary_attribute not in Stats.ATTRIBUTES:
+			errors.append("%s: unknown secondary attribute '%s'" % [id, secondary_attribute])
+	if not action_kit.is_empty():
+		var slots := {}
+		for action: Dictionary in action_kit:
+			var slot := str(action.get("slot", ""))
+			if slot not in ["light", "heavy", "shield", "feint"]:
+				errors.append("%s: unknown action slot '%s'" % [id, slot])
+			if slots.has(slot):
+				errors.append("%s: duplicate action slot '%s'" % [id, slot])
+			slots[slot] = true
+		if slots.size() != 4:
+			errors.append("%s: action_kit must contain light, heavy, shield and feint" % id)
 	for path in [portrait, class_icon]:
 		if not path.is_empty() and not ResourceLoader.exists(path):
 			errors.append("%s: missing asset '%s'" % [id, path])

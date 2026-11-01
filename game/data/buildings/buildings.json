@@ -12,6 +12,65 @@
 				{ "level": 3, "upgrade_cost": [{ "item_id": "item_gold_coin", "quantity": 500 }], "requirements": [], "effects": [{ "type": "stat", "stat": "max_health", "mode": "add", "value": 20 }] },
 				{ "level": 4, "upgrade_cost": [{ "item_id": "item_gold_coin", "quantity": 1200 }], "requirements": [], "effects": [{ "type": "stat", "stat": "max_health", "mode": "add", "value": 35 }] }
 			]
+		},
+		{
+			"id": "building_training_yard",
+			"status": "draft",
+			"name": "Training Yard",
+			"type": "attribute_training",
+			"attribute": "strength",
+			"levels": [
+				{ "level": 1, "upgrade_cost": [], "requirements": [], "effects": [] },
+				{ "level": 2, "upgrade_cost": [{ "item_id": "item_gold_coin", "quantity": 200 }], "requirements": [], "effects": [{ "type": "attribute_cap", "attribute": "strength", "value": 1 }] },
+				{ "level": 3, "upgrade_cost": [{ "item_id": "item_gold_coin", "quantity": 500 }], "requirements": [], "effects": [{ "type": "attribute_cap", "attribute": "endurance", "value": 1 }] }
+			]
+		},
+		{
+			"id": "building_library",
+			"status": "draft",
+			"name": "Library",
+			"type": "attribute_training",
+			"attribute": "intelligence",
+			"levels": [
+				{ "level": 1, "upgrade_cost": [], "requirements": [], "effects": [] },
+				{ "level": 2, "upgrade_cost": [{ "item_id": "item_gold_coin", "quantity": 200 }], "requirements": [], "effects": [{ "type": "attribute_cap", "attribute": "intelligence", "value": 1 }] },
+				{ "level": 3, "upgrade_cost": [{ "item_id": "item_gold_coin", "quantity": 500 }], "requirements": [], "effects": [{ "type": "attribute_cap", "attribute": "wisdom", "value": 1 }] }
+			]
+		},
+		{
+			"id": "building_scout_lodge",
+			"status": "draft",
+			"name": "Scout Lodge",
+			"type": "attribute_training",
+			"attribute": "agility",
+			"levels": [
+				{ "level": 1, "upgrade_cost": [], "requirements": [], "effects": [] },
+				{ "level": 2, "upgrade_cost": [{ "item_id": "item_gold_coin", "quantity": 200 }], "requirements": [], "effects": [{ "type": "attribute_cap", "attribute": "agility", "value": 1 }] },
+				{ "level": 3, "upgrade_cost": [{ "item_id": "item_gold_coin", "quantity": 500 }], "requirements": [], "effects": [{ "type": "attribute_cap", "attribute": "speed", "value": 1 }] }
+			]
+		},
+		{
+			"id": "building_shrine",
+			"status": "draft",
+			"name": "Shrine",
+			"type": "action_training",
+			"attribute": "wisdom",
+			"levels": [
+				{ "level": 1, "upgrade_cost": [], "requirements": [], "effects": [] },
+				{ "level": 2, "upgrade_cost": [{ "item_id": "item_gold_coin", "quantity": 300 }], "requirements": [], "effects": [{ "type": "action_modifier", "action": "shield", "value": 0.05 }] },
+				{ "level": 3, "upgrade_cost": [{ "item_id": "item_gold_coin", "quantity": 700 }], "requirements": [], "effects": [{ "type": "action_modifier", "action": "heal", "value": 0.1 }] }
+			]
+		},
+		{
+			"id": "building_workshop",
+			"status": "draft",
+			"name": "Workshop",
+			"type": "crafting",
+			"levels": [
+				{ "level": 1, "upgrade_cost": [], "requirements": [], "effects": [] },
+				{ "level": 2, "upgrade_cost": [{ "item_id": "item_gold_coin", "quantity": 400 }], "requirements": ["building_training_yard"], "effects": [{ "type": "unlock", "feature": "crafting" }] },
+				{ "level": 3, "upgrade_cost": [{ "item_id": "item_gold_coin", "quantity": 900 }], "requirements": ["building_library"], "effects": [{ "type": "unlock", "feature": "companion_upgrades" }] }
+			]
 		}
 	]
 }

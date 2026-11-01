@@ -129,6 +129,8 @@ idle и walk зациклены; attack, hurt и cast проигрываются
 ### Остальные классы
 Решением от 2026-10-06 (`docs/decisions/2026-10-06-playable-characters.md`) играбельны все пять классов. Их листы, снаряды (`arcane_bolt`, `holy_bolt`, `knife`), эффекты (`arcane_blast`, `heal_wave`) и волк-спутник охотника (`sprites/companions/wolf_companion.png`) сгенерированы — см. `docs/art/GENERATED_ART.md`.
 
+Целевой roster v0.2 и действия героев зафиксированы в `docs/decisions/2026-11-01-character-combat-and-world.md`: текущие `warrior/healer/archer` постепенно мигрируют в `paladin/priest/rogue`. До отдельного арт-этапа допускается временная замена 1:1 существующими ассетами; финальные щиты, световые/ледяные/огненные эффекты, перекат и Shadowstep нужно подготовить отдельными ассетами.
+
 ## 6. Куда класть файлы
 
 | Что | Путь в репозитории |

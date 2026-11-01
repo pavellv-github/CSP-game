@@ -27,6 +27,29 @@ func test_all_five_heroes_playable() -> void:
 			assert_eq(character.skills.size(), 1)
 
 
+func test_v2_character_attribute_and_action_contract() -> void:
+	var expected := {
+		"character_mage": {"target_class": "mage", "primary": ["intelligence", "wisdom"], "secondary": "agility"},
+		"character_warrior": {"target_class": "paladin", "primary": ["endurance", "strength"], "secondary": "wisdom"},
+		"character_hunter": {"target_class": "hunter", "primary": ["strength", "agility"], "secondary": "speed_attribute"},
+		"character_healer": {"target_class": "priest", "primary": ["intelligence", "wisdom"], "secondary": "speed_attribute"},
+		"character_archer": {"target_class": "rogue", "primary": ["agility", "speed_attribute"], "secondary": "strength"},
+	}
+	for id: String in expected:
+		var character := Content.get_character(id)
+		assert_true(character != null, "%s has v2 data" % id)
+		if character == null:
+			continue
+		var contract: Dictionary = expected[id]
+		assert_eq(character.target_class, contract["target_class"])
+		assert_eq(character.primary_attributes, contract["primary"])
+		assert_eq(character.secondary_attribute, contract["secondary"])
+		assert_eq(character.action_kit.size(), 4)
+		for attribute: String in Stats.ATTRIBUTES:
+			var value := int(character.attributes.get(attribute, -1))
+			assert_true(value >= 0 and value <= 3, "%s %s is a valid starting value" % [id, attribute])
+
+
 func test_duplicate_ids_are_reported() -> void:
 	var repository := DefinitionRepository.new("items", func(d: Dictionary) -> ContentDefinition: return ItemDefinition.new(d))
 	var errors := repository.load_entries([{"id": "item_a"}, {"id": "item_a"}])
