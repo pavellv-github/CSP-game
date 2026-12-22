@@ -13,14 +13,20 @@ const ACCENT := Color("#f2c14e")
 const TEXT := Color("#f6eddc")
 const TEXT_DIM := Color("#bcab92")
 const DANGER := Color("#c8513f")
-const HEALTH := Color("#c8513f")
+const HEALTH := DANGER
 const XP := Color("#5aa0d8")
 const BUTTON := Color("#4a4038")
 const BUTTON_HOVER := Color("#5a4e44")
 const BUTTON_PRESSED := Color("#332b25")
 const BUTTON_DISABLED := Color("#2f2925")
 const PARCHMENT := Color("#ecdcb4")
-const PARCHMENT_TEXT := Color("#2a1d16")
+const PARCHMENT_TEXT := OUTLINE
+const BAR_BACKGROUND := Color("#1c1612")
+const HUD_PANEL := Color("#2f2823e6")
+const HUD_BORDER := Color("#6b5d4e")
+const INTERACT := Color("#7a9a5a")
+const OVERLAY_DIM := Color(0, 0, 0, 0.6)
+const TRANSPARENT_BLACK := Color(0, 0, 0, 0)
 const CORNER_RADIUS := 3
 
 
@@ -46,14 +52,14 @@ static func build_theme() -> Theme:
 	theme.set_stylebox("normal", "Button", _framed_box(BUTTON, PANEL_BORDER))
 	theme.set_stylebox("hover", "Button", _framed_box(BUTTON_HOVER, ACCENT))
 	theme.set_stylebox("pressed", "Button", _framed_box(BUTTON_PRESSED, ACCENT))
-	theme.set_stylebox("disabled", "Button", _framed_box(BUTTON_DISABLED, Color("#4a4038")))
+	theme.set_stylebox("disabled", "Button", _framed_box(BUTTON_DISABLED, BUTTON))
 	theme.set_stylebox("focus", "Button", StyleBoxEmpty.new())
 	theme.set_stylebox("panel", "PanelContainer", _framed_box(PANEL, PANEL_BORDER))
 	theme.set_stylebox("panel", "Panel", _framed_box(PANEL, PANEL_BORDER))
-	var bar_bg := _box(Color("#1c1612"), OUTLINE)
+	var bar_bg := _box(BAR_BACKGROUND, OUTLINE)
 	bar_bg.set_content_margin_all(0)
 	theme.set_stylebox("background", "ProgressBar", bar_bg)
-	var bar_fill := _box(HEALTH, Color(0, 0, 0, 0))
+	var bar_fill := _box(HEALTH, TRANSPARENT_BLACK)
 	bar_fill.set_border_width_all(0)
 	bar_fill.set_content_margin_all(0)
 	theme.set_stylebox("fill", "ProgressBar", bar_fill)
@@ -90,7 +96,7 @@ static func plaque_box() -> StyleBoxFlat:
 
 ## Dark rounded "pill" for HUD counters (icon + number), like the resource bar of the style target.
 static func pill_box() -> StyleBoxFlat:
-	var box := _framed_box(Color("#2f2823e6"), Color("#6b5d4e"))
+	var box := _framed_box(HUD_PANEL, HUD_BORDER)
 	box.content_margin_left = 4
 	box.content_margin_right = 6
 	box.content_margin_top = 1

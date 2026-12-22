@@ -26,6 +26,9 @@ jobs:
           sudo mv "Godot_v${GODOT_RELEASE}_linux.x86_64" /usr/local/bin/godot
           godot --version
 
+      - name: GDScript style and native validation
+        run: tools/build.sh lint
+
       - name: Unit + smoke tests
         run: tools/build.sh test
 
