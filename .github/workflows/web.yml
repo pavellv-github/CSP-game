@@ -1,0 +1,77 @@
+name: Web build
+
+on:
+  pull_request:
+    paths: ['game/**', 'tools/build.sh', '.github/workflows/web.yml']
+  workflow_dispatch:
+    inputs:
+      publish:
+        type: boolean
+        default: false
+        description: Publish to GitHub Pages from main
+
+permissions:
+  contents: read
+
+env:
+  GODOT_VERSION: 4.5.2
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install Godot
+        run: |
+          release="${GODOT_VERSION}-stable"
+          file="Godot_v${release}_linux.x86_64"
+          curl -fSL --retry 3 -o godot.zip "https://github.com/godotengine/godot/releases/download/$release/$file.zip"
+          unzip -q godot.zip
+          sudo install "$file" /usr/local/bin/godot
+      - uses: actions/cache@v4
+        id: templates
+        with:
+          path: ~/.local/share/godot/export_templates/${{ env.GODOT_VERSION }}.stable
+          key: godot-web-nothreads-${{ env.GODOT_VERSION }}
+      - name: Install single-threaded Web template
+        if: steps.templates.outputs.cache-hit != 'true'
+        run: |
+          release="${GODOT_VERSION}-stable"
+          dir="$HOME/.local/share/godot/export_templates/${GODOT_VERSION}.stable"
+          mkdir -p "$dir"
+          curl -fSL --retry 3 -o templates.tpz "https://github.com/godotengine/godot/releases/download/$release/Godot_v${release}_export_templates.tpz"
+          unzip -jq templates.tpz templates/web_nothreads_release.zip templates/version.txt -d "$dir"
+      - name: Build Web export
+        run: |
+          tools/build.sh web
+          test -s build/web/index.html
+          test -s build/web/index.pck
+          test -s build/web/index.wasm
+      - uses: actions/upload-artifact@v4
+        with:
+          name: csp-web
+          path: build/web/
+          if-no-files-found: error
+      - uses: actions/upload-pages-artifact@v4
+        if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.publish
+        with:
+          path: build/web/
+
+  publish:
+    needs: build
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.publish
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    concurrency:
+      group: csp-pages
+      cancel-in-progress: false
+    steps:
+      - uses: actions/deploy-pages@v4
+        id: deployment

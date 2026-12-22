@@ -6,6 +6,7 @@
 #   tools/build.sh android-debug    # build/android/pixel-fantasy-survival-debug.apk
 #   tools/build.sh android-release  # build/android/pixel-fantasy-survival.apk (needs release keystore env)
 #   tools/build.sh ios              # build/ios/ Xcode project (needs IOS_TEAM_ID)
+#   tools/build.sh web              # build/web/index.html + wasm and data
 #
 # Environment:
 #   GODOT                                   path to the Godot 4.5.2 editor binary (default: godot)
@@ -106,5 +107,6 @@ case "${1:-}" in
   android-debug) android_debug ;;
   android-release) android_release ;;
   ios) ios ;;
+  web) mkdir -p "$BUILD/web"; "$GODOT" --headless --path "$PROJECT" --export-release "Web" "$BUILD/web/index.html" ;;
   *) sed -n '2,20p' "$0"; exit 1 ;;
 esac
