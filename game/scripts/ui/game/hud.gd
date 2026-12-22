@@ -175,7 +175,7 @@ func _build_controls() -> void:
 	_dash_button.pressed.connect(func() -> void: router.press(InputSetup.DASH))
 	var bag := _action_button(controls, "HUD_BAG", 30, Vector2(-110, -112), UiKit.TEXT_DIM)
 	bag.pressed.connect(func() -> void: router.press(InputSetup.INVENTORY))
-	var interact := _action_button(controls, "HUD_USE", 30, Vector2(-150, -100), Color("#7a9a5a"))
+	var interact := _action_button(controls, "HUD_USE", 30, Vector2(-150, -100), UiKit.INTERACT)
 	interact.pressed.connect(func() -> void: router.press(InputSetup.INTERACT))
 
 

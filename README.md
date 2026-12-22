@@ -36,7 +36,7 @@ game/                      Godot-проект (project.godot)
 backend/supabase/          схема БД (контент + данные игрока, RLS) — задел под фазы 5–6
 tools/build.sh             тесты и сборки
 tools/art/generate_sprites.py     генератор игрового пиксель-арта (персонажи, враги, тайлы, VFX, иконки)
-.github/workflows/build.yml       CI: тесты → Android APK → iOS Xcode-проект
+.github/workflows/build.yml       CI: линт и тесты → Android APK / iOS Xcode-проект
 ```
 
 ## Запуск
@@ -44,9 +44,12 @@ tools/art/generate_sprites.py     генератор игрового пиксе
 1. Установить [Godot 4.5.2](https://godotengine.org/download/archive/4.5.2-stable/) (standard, не .NET).
 2. Открыть `game/project.godot`, нажать Play. На десктопе: WASD/стрелки — движение, J/Space — атака, K — навык, L/Shift — рывок, I/Tab — сумка, Esc — пауза; мышь эмулирует тач (джойстик и кнопки).
 
-## Тесты
+## Линт и тесты
+
+Требования к изменениям: [CONTRIBUTING.md](CONTRIBUTING.md). Линт проверяет отступы GDScript, пробелы в конце строк и ошибки импорта Godot. Python 3 нужен только для линта.
 
 ```bash
+GODOT=/path/to/Godot tools/build.sh lint
 GODOT=/path/to/Godot tools/build.sh test
 ```
 
@@ -63,7 +66,7 @@ tools/build.sh android-release    # нужны GODOT_ANDROID_KEYSTORE_RELEASE_PA
 IOS_TEAM_ID=XXXXXXXXXX tools/build.sh ios   # build/ios/PixelFantasySurvival.xcodeproj → подпись и архив в Xcode
 ```
 
-CI (`.github/workflows/build.yml`): на каждый push/PR — тесты и debug APK (артефакт `android-apk`); release APK — если заданы секреты `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_ALIAS`, `ANDROID_KEYSTORE_PASSWORD`; iOS Xcode-проект — на тегах `v*` или вручную, при наличии секрета `IOS_TEAM_ID`.
+CI (`.github/workflows/build.yml`): при push в `main`, тегах `v*` и PR — линт, тесты и debug APK (артефакт `android-apk`); release APK — если заданы секреты `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_ALIAS`, `ANDROID_KEYSTORE_PASSWORD`; iOS Xcode-проект — на тегах `v*` или вручную, при наличии секрета `IOS_TEAM_ID`.
 
 ## Язык
 

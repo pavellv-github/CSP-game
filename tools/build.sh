@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Build helper for Pixel Fantasy Survival (Godot 4.5.2).
 #
+#   tools/build.sh lint             # GDScript style and native import validation
 #   tools/build.sh test             # unit + smoke tests (headless)
 #   tools/build.sh android-debug    # build/android/pixel-fantasy-survival-debug.apk
 #   tools/build.sh android-release  # build/android/pixel-fantasy-survival.apk (needs release keystore env)
@@ -34,7 +35,24 @@ check_godot() {
 }
 
 import_project() {
-  "$GODOT" --headless --path "$PROJECT" --import >/dev/null 2>&1 || true
+  local log status=0
+  log="$(mktemp)"
+  "$GODOT" --headless --path "$PROJECT" --import >"$log" 2>&1 || status=$?
+  # Fresh clones lack Godot's generated CSV translations at startup. A second
+  # import validates the resulting resources; do not retry unrelated errors.
+  local errors='^[[:space:]]*(SCRIPT ERROR:|ERROR:.*(res://|\.gd:|Parse Error))'
+  local generated="^[[:space:]]*ERROR: (Cannot open file|Failed loading resource):? '?res://translations/(ui|content)\.(en|ru)\.translation'?[.]$"
+  if (( status == 0 )) && grep -Eq "$generated" "$log" &&
+      ! { grep -E "$errors" "$log" | grep -Ev "$generated"; } >/dev/null; then
+    "$GODOT" --headless --path "$PROJECT" --import >"$log" 2>&1 || status=$?
+  fi
+  # Import may exit 0 even when a script or resource fails to load.
+  if (( status != 0 )) || grep -Eq "$errors" "$log"; then
+    cat "$log" >&2
+    rm -f "$log"
+    return 1
+  fi
+  rm -f "$log"
 }
 
 run_tests() {
@@ -77,9 +95,13 @@ ios() {
   echo "Xcode project: $BUILD/ios/PixelFantasySurvival.xcodeproj (open in Xcode to sign, archive and upload)"
 }
 
+if [[ "${1:-}" == lint ]]; then
+  python3 "$ROOT/tools/lint_gdscript.py"
+fi
 check_godot
 import_project
 case "${1:-}" in
+  lint) echo "GDScript lint passed" ;;
   test) run_tests ;;
   android-debug) android_debug ;;
   android-release) android_release ;;
