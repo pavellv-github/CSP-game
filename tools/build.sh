@@ -38,8 +38,16 @@ import_project() {
   local log status=0
   log="$(mktemp)"
   "$GODOT" --headless --path "$PROJECT" --import >"$log" 2>&1 || status=$?
+  # Fresh clones lack Godot's generated CSV translations at startup. A second
+  # import validates the resulting resources; do not retry unrelated errors.
+  local errors='^[[:space:]]*(SCRIPT ERROR:|ERROR:.*(res://|\.gd:|Parse Error))'
+  local generated="^[[:space:]]*ERROR: (Cannot open file|Failed loading resource):? '?res://translations/(ui|content)\.(en|ru)\.translation'?[.]$"
+  if (( status == 0 )) && grep -Eq "$generated" "$log" &&
+      ! { grep -E "$errors" "$log" | grep -Ev "$generated"; } >/dev/null; then
+    "$GODOT" --headless --path "$PROJECT" --import >"$log" 2>&1 || status=$?
+  fi
   # Import may exit 0 even when a script or resource fails to load.
-  if (( status != 0 )) || grep -Eq '^[[:space:]]*(SCRIPT ERROR:|ERROR:.*(res://|\.gd:|Parse Error))' "$log"; then
+  if (( status != 0 )) || grep -Eq "$errors" "$log"; then
     cat "$log" >&2
     rm -f "$log"
     return 1
