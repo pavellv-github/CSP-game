@@ -116,3 +116,19 @@ CI (`.github/workflows/build.yml`): при push в `main`, тегах `v*` и PR
 - **Идентификатор приложения** `com.csp.pixelfantasysurvival` — временный, заменить в `export_presets.cfg`.
 - **Android minSdk** — стандартный шаблон Godot даёт minSdk 24 (Android 7), что покрывает требование Android 9+. Для поднятия minSdk нужен gradle-build.
 - Status effects из §13 пока не реализованы (в MVP Scope не обязательны).
+
+## Браузерная сборка
+
+Установите Godot **4.5.2** и его официальные Export Templates, затем:
+
+```bash
+tools/build.sh web
+python3 -m http.server 8080 --bind 127.0.0.1 --directory build/web
+```
+
+Откройте http://127.0.0.1:8080. Для доступа с телефона разместите содержимое
+`build/web/` целиком на статическом HTTPS-хостинге (WASM: `application/wasm`,
+желательно с Brotli/gzip). Нужны WebAssembly и WebGL 2. Сборка однопоточная,
+поэтому заголовки COOP/COEP не обязательны. Сохранения локальные для браузера
+и адреса сайта; они не синхронизируются с приложением. Телефон лучше держать
+горизонтально. Совместимость на отдельных версиях Safari/WebView может отличаться.
